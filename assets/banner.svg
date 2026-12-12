@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f2922"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+
+  <!-- Subtle animated grid / chart lines in background -->
+  <g opacity="0.15" stroke="#38bdf8" stroke-width="1">
+    <line x1="0" y1="75" x2="1200" y2="75"/>
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="225" x2="1200" y2="225"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="800" y1="0" x2="800" y2="300"/>
+    <line x1="1000" y1="0" x2="1000" y2="300"/>
+  </g>
+
+  <!-- Animated background trend line -->
+  <path d="M 40 250 Q 220 230, 380 180 T 720 140 T 1160 60" fill="none" stroke="url(#accent)" stroke-width="3" opacity="0.25" stroke-dasharray="12 8">
+    <animate attributeName="stroke-dashoffset" from="40" to="0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Floating animated pills in background (kept low opacity so foreground stays crisp) -->
+  <g opacity="0.22">
+    <rect x="80" y="40" width="120" height="28" rx="14" fill="#10b981">
+      <animate attributeName="y" values="40;32;40" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="980" y="50" width="140" height="28" rx="14" fill="#38bdf8">
+      <animate attributeName="y" values="50;60;50" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="120" y="230" width="150" height="28" rx="14" fill="#38bdf8">
+      <animate attributeName="y" values="230;222;230" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="940" y="220" width="130" height="28" rx="14" fill="#10b981">
+      <animate attributeName="y" values="220;230;220" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Foreground Title & Subtitle (always on top, high contrast) -->
+  <g filter="url(#glow)">
+    <text x="600" y="135" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
+      Awesome Self-Employed Tax Preparation
+    </text>
+  </g>
+  <rect x="460" y="155" width="280" height="4" rx="2" fill="url(#accent)"/>
+  <text x="600" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="500" fill="#cbd5e1">
+    Curated SaaS Platforms &amp; Open-Source Tools for Freelancers, 1099s &amp; Sole Proprietors
+  </text>
+</svg>
